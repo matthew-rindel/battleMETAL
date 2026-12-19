@@ -108,10 +108,10 @@ float(float inputEventType, float scanx, float chary, float devid) handle_input=
     }
     //=====================
     //CHAT TOGGLE
-    if( strstrofs(findkeysforcommand("messagemode", 0), ftos(scanx),0) != -1 || strstrofs(findkeysforcommand("messagemode2", 0), ftos(scanx),0) != -1 ){
+    if( getkeybind(scanx) == "messagemode" || getkeybind(scanx) == "messagemode2"){
       if( CHAT_INP_ON == FALSE){
         CHAT_INP_ON = TRUE;
-        if(strstrofs(findkeysforcommand("messagemode2", 0), ftos(scanx),0) != -1){
+        if(getkeybind(scanx) == "messagemode2"){
           CHAT_INP_ON_TEAM = TRUE;
         }
         return TRUE;
@@ -175,41 +175,41 @@ float(float inputEventType, float scanx, float chary, float devid) handle_input=
         return FALSE;
       }
       if( CLIENT_player_state > PLAYER_POWERUP_END){
-        if( strstrofs(findkeysforcommand("impulse 12", 0), ftos(scanx),0) != -1 ){
+        if( getkeybind(scanx) == "impulse 12" ){
           input_key_impulse_hud_tacmap();
           return TRUE;
         }
         
-        if( strstrofs(findkeysforcommand("impulse 25", 0), ftos(scanx),0) != -1 ){
+        if( getkeybind(scanx) == "impulse 25" ){
           input_key_impulse_hud_objectives();
           return TRUE;
         }
         
-        if( strstrofs(findkeysforcommand("+button9", 0), ftos(scanx),0) != -1 ){
+        if( getkeybind(scanx) == "+button9" ){
           input_key_impulse_hud_zoom();
           return FALSE;
         }
         
-        if( strstrofs(findkeysforcommand("impulse 8", 0), ftos(scanx),0) != -1 ){
+        if( getkeybind(scanx) == "impulse 8" ){
           input_key_impulse_hud_radar_toggle();
           return FALSE;
         }
         
-        if( strstrofs(findkeysforcommand("impulse 30", 0), ftos(scanx),0) != -1 ){
+        if( getkeybind(scanx) == "impulse 30" ){
           input_key_impulse_hud_chase_toggle();
           return FALSE; //we pass the event to the server for correct player aiming.
         }
-        if( strstrofs(findkeysforcommand("impulse 10", 0), ftos(scanx),0) != -1 ){
+        if( getkeybind(scanx) == "impulse 10" ){
           //INPUT - HUD - Toggle Group Fire
           hud_event_enqueue( HUD_EVENT_FIREMODE_GROUP, 1) ;
           return FALSE;
         }
-        if( strstrofs(findkeysforcommand("impulse 11", 0), ftos(scanx),0) != -1 ){
+        if( getkeybind(scanx) == "impulse 11" ){
           //INPUT - HUD - Toggle Chain Fire
           hud_event_enqueue( HUD_EVENT_FIREMODE_CHAIN, 1) ;
           return FALSE;
         }
-        if( strstrofs(findkeysforcommand("impulse 31", 0), ftos(scanx),0) != -1 ){
+        if( getkeybind(scanx) == "impulse 31" ){
           //INPUT - MENU - firegroup rebind
           if( CLIENT_player_state == PLAYER_ACTIVE ){
             if( CLIENT_MENU_menu_choice == 0 && !MENU_ACTIVE){
@@ -227,15 +227,15 @@ float(float inputEventType, float scanx, float chary, float devid) handle_input=
           }
           return TRUE;
         }
-        if( strstrofs(findkeysforcommand("impulse 32", 0), ftos(scanx),0) != -1 ){
+        if( getkeybind(scanx) == "impulse 32" ){
           input_key_impulse_headlight_toggle();
           return FALSE;
         }
-        if( strstrofs(findkeysforcommand("impulse 33", 0), ftos(scanx),0) != -1 ){
+        if( getkeybind(scanx) == "impulse 33" ){
           input_key_impulse_hud_player3d_toggle();
           return TRUE;
         }
-        if( strstrofs(findkeysforcommand("impulse 34", 0), ftos(scanx),0) != -1 ){
+        if( getkeybind(scanx) == "impulse 34" ){
           input_key_impulse_hud_targ3d_toggle();
           return TRUE;
         }
@@ -352,7 +352,7 @@ float(float inputEventType, float scanx, float chary, float devid) handle_input=
         return TRUE;
       }
     }
-    if( strstrofs(findkeysforcommand("+button9", 0), ftos(scanx),0) != -1 ){
+    if( getkeybind(scanx) == "+button9"){
       //good lord....
       HUD_ZOOM_ACTIVE = FALSE;
       return FALSE;
