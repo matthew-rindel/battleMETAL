@@ -118,9 +118,6 @@ void() m_help_i={
   
   help_title = lbl_img(MENU_ORG + menu_parent_center_width(5), '1 1 0', IMG_HELP_TITLE, '1 1 1', VIEW_CTX, M_HELP, 1, UI_FLAG_SIZE_IMG );
   
-  help_back = btn_text_callback(MENU_ORG + '45 197', '16 16', "BACK", 0, M_HELP, click_help_back, CLR_DEF_TXT_GRAY_SMOOTH, '0 1 0', 1, UI_FLAG_SIZE_IMG);
-  help_back.fontId = FONT_NUM_XOLONIUM_BOLD;
-  
   //sub menus
     //main help
     help_starting = btn_text_callback( MENU_ORG + '10 45', '16 16', "Getting Started", 0, M_HELP, click_help_start, CLR_DEF_TXT_GRAY_SMOOTH, CLR_DEF_GREEN, 1, UI_FLAG_SIZE_IMG);
@@ -200,6 +197,11 @@ void() m_help_i={
     //help_hud_img.subid = HELP_MENU_HUD;
     //help_hud_title.subid = HELP_MENU_HUD;
     //help_hud_text.subid = HELP_MENU_HUD;
+    
+    
+  help_back = btn_text_callback(MENU_ORG + '45 197', '16 16', "BACK", 0, M_HELP, click_help_back, CLR_DEF_TXT_GRAY_SMOOTH, '0 1 0', 1, UI_FLAG_SIZE_IMG);
+  help_back.fontId = FONT_NUM_XOLONIUM_BOLD;
+  
 };
 
 void() m_help_d={

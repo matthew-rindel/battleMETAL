@@ -339,7 +339,7 @@ void(entity btn) render_btn={
 
       bclr = self.color;
       if( !(self.flags & UI_FLAG_NOHIGHLIGHT) ){  
-        if(self.rolledover){
+        if(self.rolledover || self == FOCUS_TARGET){
           bclr = self.select_color;
         }  
       }
@@ -400,7 +400,7 @@ void(entity btn) render_btn_txt={
       }
       
       if( !(self.flags & UI_FLAG_NOHIGHLIGHT) ){  
-        if(self.rolledover){
+        if(self.rolledover || self == FOCUS_TARGET){
           bclr = self.select_color;
         }  
       }
@@ -470,7 +470,15 @@ void(entity btn) render_chkbox={
         labelOrg_x = org_x - labelLen;
         drawfont_prev = drawfont;
         drawfont = self.fontId;
-          drawstring(labelOrg, self.label, '12 12', '0.85 0.85 0.85', 1, 0);
+        if (self == FOCUS_TARGET)
+        {
+            drawstring(labelOrg, self.label, '12 12', self.select_color, 1, 0);
+        }
+        else
+        {
+            drawstring(labelOrg, self.label, '12 12', '0.85 0.85 0.85', 1, 0);
+        }
+
         drawfont = drawfont_prev;
       }
       
@@ -622,7 +630,7 @@ void(entity txt) render_textfield={
         }
       }
       
-      if(self.rolledover){
+      if(self.rolledover || self == FOCUS_TARGET){
         bclr = self.select_color;
       }
       
@@ -674,7 +682,7 @@ void(entity txt) render_bindfield={
         }
       }
       
-      if(self.rolledover){
+      if(self.rolledover || self == FOCUS_TARGET){
         bclr = self.select_color;
       }
       if( (KEYBIND_TARGET == self) && (UI_KEYBIND_ACTIVE) ){
@@ -955,6 +963,7 @@ void(float menu_id) menu_clear_items={
   local entity next;
   
   MOUSE_TARGET = null_entity;
+  FOCUS_TARGET = null_entity;
   TEXTFIELD_TARGET = null_entity;
   UI_INPUT_ACTIVE = FALSE;
   SUB_MENU = FALSE;

@@ -334,8 +334,8 @@ void() m_gameplay_i={
   
   gameplay_fov_lbl = lbl_text(MENU_ORG + [125, row], '14 14', "", CLR_DEF_WHITE, VIEW_CTX, M_OPTIONS_GAMEPLAY, 1, UI_FLAG_LBL_USELEN);
   gameplay_fov_lbl.len = cvar("fov");
-  gameplay_fov_more = btn_img_callback(gameplay_fov_lbl.origin + [stringwidth("100", 0, gameplay_fov_lbl.size), 0], '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_GAMEPLAY, click_gameplay_fov_more, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   gameplay_fov_less = btn_img_callback(gameplay_fov_lbl.origin - '20 0', '12 12', UI_IMG_ARW_LFT, 0, M_OPTIONS_GAMEPLAY, click_gameplay_fov_less, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
+  gameplay_fov_more = btn_img_callback(gameplay_fov_lbl.origin + [stringwidth("100", 0, gameplay_fov_lbl.size), 0], '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_GAMEPLAY, click_gameplay_fov_more, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
 
   if(gameplay_fov_lbl.len == 40){
     gameplay_fov_less.drawme = FALSE;
@@ -348,8 +348,8 @@ void() m_gameplay_i={
     row = row + 20;
     gameplay_move_lbl = lbl_text(MENU_ORG + [125, row], '14 14', gameplayfix_mech_speed_sel(cvar("sv_gameplayfix_mech_speed")), CLR_DEF_WHITE, VIEW_CTX, M_OPTIONS_GAMEPLAY, 1, UI_FLAG_NOHIGHLIGHT);
     gameplay_move_lbl.len = cvar("sv_gameplayfix_mech_speed");
-    gameplay_move_more = btn_img_callback(gameplay_move_lbl.origin + [stringwidth(gameplayfix_mech_speed_sel(cvar("sv_gameplayfix_mech_speed")), 0, gameplay_move_lbl.size), 0], '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_GAMEPLAY, click_gameplay_mech_speed_more, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
     gameplay_move_less = btn_img_callback(gameplay_move_lbl.origin - '20 0', '12 12', UI_IMG_ARW_LFT, 0, M_OPTIONS_GAMEPLAY, click_gameplay_mech_speed_less, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
+    gameplay_move_more = btn_img_callback(gameplay_move_lbl.origin + [stringwidth(gameplayfix_mech_speed_sel(cvar("sv_gameplayfix_mech_speed")), 0, gameplay_move_lbl.size), 0], '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_GAMEPLAY, click_gameplay_mech_speed_more, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
     if(cvar("sv_gameplayfix_mech_speed") == SV_MECH_SPEED_METAL){
       gameplay_move_more.drawme = FALSE;
     }
@@ -361,9 +361,9 @@ void() m_gameplay_i={
   row = row + 20;
   gameplay_datetime_lbl = lbl_text(MENU_ORG + [125, row], '14 14', "", CLR_DEF_WHITE, VIEW_CTX, M_OPTIONS_GAMEPLAY, 1, UI_FLAG_LBL_BOOL_ON);
   gameplay_datetime_lbl.len = cvar("showdate");
-  gameplay_datetime_on = btn_img_callback(gameplay_datetime_lbl.origin + [stringwidth("OFF", 0, gameplay_datetime_lbl.size), 0], '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_GAMEPLAY, click_gameplay_date_on, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   gameplay_datetime_off = btn_img_callback(gameplay_datetime_lbl.origin - '20 0', '12 12', UI_IMG_ARW_LFT, 0, M_OPTIONS_GAMEPLAY, click_gameplay_date_off, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
-
+  gameplay_datetime_on = btn_img_callback(gameplay_datetime_lbl.origin + [stringwidth("OFF", 0, gameplay_datetime_lbl.size), 0], '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_GAMEPLAY, click_gameplay_date_on, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
+  
   if(gameplay_datetime_lbl.len){
     gameplay_datetime_on.drawme = FALSE;
   }
@@ -374,9 +374,9 @@ void() m_gameplay_i={
   row = row + 20;
   gameplay_fps_lbl = lbl_text(MENU_ORG + [125, row], '14 14', "", CLR_DEF_WHITE, VIEW_CTX, M_OPTIONS_GAMEPLAY, 1, UI_FLAG_LBL_BOOL_ON);
   gameplay_fps_lbl.len = cvar("showfps");
-  gameplay_fps_on = btn_img_callback(gameplay_fps_lbl.origin + [stringwidth("OFF", 0, gameplay_fps_lbl.size), 0], '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_GAMEPLAY, click_gameplay_fps_on, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   gameplay_fps_off = btn_img_callback(gameplay_fps_lbl.origin - '20 0', '12 12', UI_IMG_ARW_LFT, 0, M_OPTIONS_GAMEPLAY, click_gameplay_fps_off, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
-
+  gameplay_fps_on = btn_img_callback(gameplay_fps_lbl.origin + [stringwidth("OFF", 0, gameplay_fps_lbl.size), 0], '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_GAMEPLAY, click_gameplay_fps_on, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
+ 
   if(gameplay_fps_lbl.len){
     gameplay_fps_on.drawme = FALSE;
   }
@@ -392,9 +392,9 @@ void() m_gameplay_i={
   gameplay_crosshair_lbl = lbl_text(MENU_ORG + [125, row], '14 14', strzone(sprintf("%0.0f", clean)), CLR_DEF_WHITE, VIEW_CTX, M_OPTIONS_GAMEPLAY, 1, 0);
   gameplay_crosshair_lbl.len = cvar("crosshair");
   gameplay_crosshair_lbl.image1 = gameplay_crosshair_img( cvar("crosshair") );
-  gameplay_crosshair_nx = btn_img_callback(gameplay_crosshair_lbl.origin + [stringwidth("5", 0, gameplay_crosshair_lbl.size), 0], '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_GAMEPLAY, click_gameplay_crosshair_nx, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   gameplay_crosshair_pr = btn_img_callback(gameplay_crosshair_lbl.origin - '20 0', '12 12', UI_IMG_ARW_LFT, 0, M_OPTIONS_GAMEPLAY, click_gameplay_crosshair_pr, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
-
+  gameplay_crosshair_nx = btn_img_callback(gameplay_crosshair_lbl.origin + [stringwidth("5", 0, gameplay_crosshair_lbl.size), 0], '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_GAMEPLAY, click_gameplay_crosshair_nx, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
+  
   row = row + 20;
   clean = cvar("cl_hud_alpha");
   gameplay_hudalpha_lbl = lbl_text(MENU_ORG + [125, row], '14 14', strzone(sprintf("%0.2f", clean)), CLR_DEF_WHITE, VIEW_CTX, M_OPTIONS_GAMEPLAY, 1, 0);
@@ -418,9 +418,9 @@ void() m_gameplay_i={
   gameplay_hudcolor_lbl.color_x = colrVec_x;
   gameplay_hudcolor_lbl.color_y = colrVec_y;
   gameplay_hudcolor_lbl.color_z = colrVec_z;
-  gameplay_hudcolor_nx = btn_img_callback(gameplay_hudcolor_lbl.origin + [stringwidth("GREEN", 0, gameplay_crosshair_lbl.size), 0], '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_GAMEPLAY, click_gameplay_hudcolor_nx, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   gameplay_hudcolor_pr = btn_img_callback(gameplay_hudcolor_lbl.origin - '20 0', '12 12', UI_IMG_ARW_LFT, 0, M_OPTIONS_GAMEPLAY, click_gameplay_hudcolor_pr, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
-
+  gameplay_hudcolor_nx = btn_img_callback(gameplay_hudcolor_lbl.origin + [stringwidth("GREEN", 0, gameplay_crosshair_lbl.size), 0], '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_GAMEPLAY, click_gameplay_hudcolor_nx, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
+  
   //gameplay_hud_sway_set = lbl_text('150 263', '14 14 0', strzone(gameplay_hud_sway_mode(cvar("cl_hud_sway"))), CLR_DEF_WHITE, (VIEW_CTX | VIEW_CTY), M_OPTIONS_GAMEPLAY, 1, 0);
   //gameplay_hud_sway_set.len = cvar("cl_hud_sway");
   //gameplay_hud_sway_more = btn_img_callback('220 263', '8 12', UI_IMG_ARW_RGT, (VIEW_CTX | VIEW_CTY), M_OPTIONS_GAMEPLAY, click_gameplay_hudsway_more, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);

@@ -526,8 +526,8 @@ void() m_host_i={
   
   SELECT_TYPE = 3;
   host_public = lbl_text( MENU_ORG + '120 103', '14 14 0', "", CLR_DEF_WHITE, VIEW_CTX, M_HOST, 1, 0);
-  host_type_nxt = btn_img_callback(MENU_ORG + '180 103 0', '8 12', UI_IMG_ARW_RGT, VIEW_CTX, M_HOST, click_host_public_next, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   host_type_prev = btn_img_callback(MENU_ORG + '100 103 0', '8 12', UI_IMG_ARW_LFT, VIEW_CTX, M_HOST, click_host_public_prev, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
+  host_type_nxt = btn_img_callback(MENU_ORG + '180 103 0', '8 12', UI_IMG_ARW_RGT, VIEW_CTX, M_HOST, click_host_public_next, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   cvar_set("sv_public", "1");
   
   host_serverrate = lbl_text(MENU_ORG + '120 123', '14 14 0', "", CLR_DEF_WHITE, VIEW_CTX, M_HOST, 1, 0);
@@ -535,25 +535,25 @@ void() m_host_i={
   rate = cvar("rate");
   host_serverrate.len = rate;
   SELECT_RATE = host_rate_find( rate );
-  
+
+  host_rate_dn = btn_img_callback(MENU_ORG + '100 123 0', '8 12', UI_IMG_ARW_LFT, VIEW_CTX, M_HOST, click_host_rate_down, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);  
   host_rate_up = btn_img_callback(MENU_ORG + '180 123 0', '8 12', UI_IMG_ARW_RGT, VIEW_CTX, M_HOST, click_host_rate_up, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
-  host_rate_dn = btn_img_callback(MENU_ORG + '100 123 0', '8 12', UI_IMG_ARW_LFT, VIEW_CTX, M_HOST, click_host_rate_down, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   
   SUB_MENU = SUB_COOP;
   
   host_gametype = lbl_text(MENU_ORG + '120 143', '14 14 0', "", CLR_DEF_WHITE, VIEW_CTX, M_HOST, 1, 0);
-  host_gametype_next = btn_img_callback(MENU_ORG + '230 143 0', '8 12', UI_IMG_ARW_RGT, VIEW_CTX, M_HOST, click_host_nexttype, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   host_gametype_prev = btn_img_callback(MENU_ORG + '100 143 0', '8 12', UI_IMG_ARW_LFT, VIEW_CTX, M_HOST, click_host_prevtype, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
-
+  host_gametype_next = btn_img_callback(MENU_ORG + '230 143 0', '8 12', UI_IMG_ARW_RGT, VIEW_CTX, M_HOST, click_host_nexttype, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
+  
   host_playernum = lbl_text(MENU_ORG + '120 163', '14 14 0', "", CLR_DEF_WHITE, VIEW_CTX, M_HOST, 1, UI_FLAG_LBL_USELEN);
   if(host_playernum.len < 2){
     host_playernum.len = 2;
   }
   SELECT_PLAYERS = host_playernum.len;
   
-  host_playermor = btn_img_callback(MENU_ORG + '140 163 0', '8 12', UI_IMG_ARW_RGT, VIEW_CTX, M_HOST, click_host_more_plrs, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   host_playerles = btn_img_callback(MENU_ORG + '100 163 0', '8 12', UI_IMG_ARW_LFT, VIEW_CTX, M_HOST, click_host_less_plrs, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
-
+  host_playermor = btn_img_callback(MENU_ORG + '140 163 0', '8 12', UI_IMG_ARW_RGT, VIEW_CTX, M_HOST, click_host_more_plrs, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
+  
   host_playernum.subid = SUB_COOP;
   host_playermor.subid = SUB_COOP;
   host_playerles.subid = SUB_COOP;
@@ -562,16 +562,16 @@ void() m_host_i={
   SELECT_MAP = 1;
   host_map_lbl = lbl_text(MENU_ORG + '120 183', '14 14 0', map_list_getmap(0), CLR_DEF_IIF_FRIEND, VIEW_CTX, M_HOST, 1, 0);
   
-  host_map_nxt = btn_img_callback(MENU_ORG + '180 183 0', '8 12', UI_IMG_ARW_RGT, VIEW_CTX, M_HOST, click_host_map_nxt, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   host_map_prev = btn_img_callback(MENU_ORG + '100 183 0', '8 12', UI_IMG_ARW_LFT, VIEW_CTX, M_HOST, click_host_map_prv, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
+  host_map_nxt = btn_img_callback(MENU_ORG + '180 183 0', '8 12', UI_IMG_ARW_RGT, VIEW_CTX, M_HOST, click_host_map_nxt, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   host_map_lbl.subid = SUB_COOP;
   host_map_nxt.subid = SUB_COOP;
   host_map_prev.subid = SUB_COOP;
   
   //COOP SUB MENU
   /*host_skill_lbl = lbl_text(MENU_ORG + '120 203', '14 14 0', "NOVICE", CLR_DEF_BLUE, VIEW_CTX, M_HOST, 1, 0);
-  host_skill_next = btn_img_callback(MENU_ORG + '200 203 0', '8 12', UI_IMG_ARW_RGT, VIEW_CTX, M_HOST, click_host_nextskill, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   host_skill_prev = btn_img_callback(MENU_ORG + '100 203 0', '8 12', UI_IMG_ARW_LFT, VIEW_CTX, M_HOST, click_host_prevskill, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
+  host_skill_next = btn_img_callback(MENU_ORG + '200 203 0', '8 12', UI_IMG_ARW_RGT, VIEW_CTX, M_HOST, click_host_nextskill, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   host_skill_lbl.subid = SUB_COOP;
   host_skill_next.subid = SUB_COOP;
   host_skill_prev.subid = SUB_COOP;*/
@@ -616,6 +616,9 @@ void() m_host_i={
   host_flag_nomap = btn_check_callback(MENU_ORG + '100 323', '14 14', 0, M_HOST, host_check_flag_nomap, CLR_DEF_TXT_GRAY_SMOOTH, '0 1 0.5', 1, 0);
   host_flag_nomap.label = "No Map ";
   
+  host_flag_nocam = btn_check_callback(MENU_ORG + '100 343', '14 14', 0, M_HOST, host_check_flag_nocamera, CLR_DEF_TXT_GRAY_SMOOTH, '0 1 0.5', 1, 0);
+  host_flag_nocam.label = "No Ext. Camera";
+
   host_flag_nostatus = btn_check_callback(MENU_ORG + '210 263', '14 14', 0, M_HOST, host_check_flag_nostatus, CLR_DEF_TXT_GRAY_SMOOTH, '0 1 0.5', 1, 0);
   host_flag_nostatus.label = "Hide Menu Status";
 
@@ -630,19 +633,13 @@ void() m_host_i={
   
   host_flag_noradar = btn_check_callback(MENU_ORG + '210 323', '14 14', 0, M_HOST, host_check_flag_noradar, CLR_DEF_TXT_GRAY_SMOOTH, '0 1 0.5', 1, 0);
   host_flag_noradar.label = "No Radar";
-  
-  host_flag_nocam = btn_check_callback(MENU_ORG + '100 343', '14 14', 0, M_HOST, host_check_flag_nocamera, CLR_DEF_TXT_GRAY_SMOOTH, '0 1 0.5', 1, 0);
-  host_flag_nocam.label = "No Ext. Camera";
 
-
-  //LAAAAAAAAUNCH!
-  host_launch = btn_text_callback(MENU_ORG + '200 380 0', '16 16', "LAUNCH", VIEW_CTX, M_HOST, click_host_launch, CLR_DEF_TXT_GRAY_SMOOTH, '0 1 0', 1, UI_FLAG_SIZE_IMG);
-  host_launch.fontId = FONT_NUM_XOLONIUM_BOLD;
-  
-  //or not
   host_back = btn_text_callback(MENU_ORG + '40 380 0', '16 16', "BACK", VIEW_CTX, M_HOST, click_host_back, CLR_DEF_TXT_GRAY_SMOOTH, '0 1 0', 1, UI_FLAG_SIZE_IMG);
   host_back.fontId = FONT_NUM_XOLONIUM_BOLD;
-  
+
+  host_launch = btn_text_callback(MENU_ORG + '200 380 0', '16 16', "LAUNCH", VIEW_CTX, M_HOST, click_host_launch, CLR_DEF_TXT_GRAY_SMOOTH, '0 1 0', 1, UI_FLAG_SIZE_IMG);
+  host_launch.fontId = FONT_NUM_XOLONIUM_BOLD;
+    
   host_update_playeramount();
 };
 

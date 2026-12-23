@@ -403,14 +403,14 @@ void() m_audio_i={
 
   //SFX Volume
   audio_sfx_toggle_lbl = lbl_text(MENU_ORG + '162 55', '14 14', "", CLR_DEF_WHITE, VIEW_CTX, M_OPTIONS_AUDIO, 1, 0);
-  
+
+  audio_sfx_toggle_off = btn_img_callback(MENU_ORG + '140 55', '12 12', UI_IMG_ARW_LFT, 0, M_OPTIONS_AUDIO, click_audio_sfx_off, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);  
   audio_sfx_toggle_on = btn_img_callback(MENU_ORG + '180 55', '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_AUDIO, click_audio_sfx_on, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
-  audio_sfx_toggle_off = btn_img_callback(MENU_ORG + '140 55', '12 12', UI_IMG_ARW_LFT, 0, M_OPTIONS_AUDIO, click_audio_sfx_off, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
 
   audio_sfx_vol_lbl = lbl_text(MENU_ORG + '165 75', '14 14',"", CLR_DEF_TXT_GRAY_SMOOTH, VIEW_CTX, M_OPTIONS_AUDIO, 1, 0);
   
-  audio_sfx_up = btn_img_callback(MENU_ORG + '180 74', '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_AUDIO, click_sfx_up, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   audio_sfx_dn = btn_img_callback(MENU_ORG + '140 74', '12 12', UI_IMG_ARW_LFT, 0, M_OPTIONS_AUDIO, click_sfx_dn, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
+  audio_sfx_up = btn_img_callback(MENU_ORG + '180 74', '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_AUDIO, click_sfx_up, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   
   sfx_vol = cvar("volume");
   if(sfx_vol > 0){
@@ -442,13 +442,13 @@ void() m_audio_i={
   // MUSIC VOLUME
   audio_music_toggle_lbl = lbl_text(MENU_ORG + '162 104', '14 14  0', "", CLR_DEF_WHITE, VIEW_CTX, M_OPTIONS_AUDIO, 1, 0);
   
-  audio_music_toggle_on = btn_img_callback(MENU_ORG + '180 103', '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_AUDIO, click_audio_music_on, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   audio_music_toggle_off = btn_img_callback(MENU_ORG + '140 103', '12 12', UI_IMG_ARW_LFT, 0, M_OPTIONS_AUDIO, click_audio_music_off, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
-
+  audio_music_toggle_on = btn_img_callback(MENU_ORG + '180 103', '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_AUDIO, click_audio_music_on, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
+  
   audio_music_vol_lbl = lbl_text(MENU_ORG + '165 126', '14 14',"", CLR_DEF_WHITE, VIEW_CTX, M_OPTIONS_AUDIO, 1, 0);
   
-  audio_music_up = btn_img_callback(MENU_ORG + '180 125', '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_AUDIO, click_music_up, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   audio_music_dn = btn_img_callback(MENU_ORG + '140 125', '12 12', UI_IMG_ARW_LFT, 0, M_OPTIONS_AUDIO, click_music_dn, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
+  audio_music_up = btn_img_callback(MENU_ORG + '180 125', '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_AUDIO, click_music_up, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   
   mus_vol = cvar("bgmvolume");
   if(mus_vol > 0){
@@ -479,8 +479,8 @@ void() m_audio_i={
 
   //muffled cockpit audio effect
   audio_effect_cockpit_lbl = lbl_text(MENU_ORG + '162 149', '14 14',"", CLR_DEF_WHITE, VIEW_CTX, M_OPTIONS_AUDIO, 1, 0);
-  audio_effect_cockpit_on = btn_img_callback(MENU_ORG + '180 148', '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_AUDIO, click_audio_cockpit_on, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   audio_effect_cockpit_off = btn_img_callback(MENU_ORG + '140 148', '12 12', UI_IMG_ARW_LFT, 0, M_OPTIONS_AUDIO, click_audio_cockpit_off, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
+  audio_effect_cockpit_on = btn_img_callback(MENU_ORG + '180 148', '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_AUDIO, click_audio_cockpit_on, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   
   audio_effect_cockpit_lbl.len = cvar("snd_cockpit_effect");
   if( cvar("snd_cockpit_effect") == 1){
@@ -496,8 +496,8 @@ void() m_audio_i={
 
   //speaker mode
   audio_speakers_lbl = lbl_text(MENU_ORG + '162 204', '14 14',"", CLR_DEF_WHITE, VIEW_CTX, M_OPTIONS_AUDIO, 1, 0);
-  audio_speakers_more = btn_img_callback(MENU_ORG + '240 203', '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_AUDIO, click_speakers_more, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   audio_speakers_less = btn_img_callback(MENU_ORG + '140 203', '12 12', UI_IMG_ARW_LFT, 0, M_OPTIONS_AUDIO, click_speakers_less, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
+  audio_speakers_more = btn_img_callback(MENU_ORG + '240 203', '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_AUDIO, click_speakers_more, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   
   audio_speakers_lbl.len = audio_speakers_mode_get(cvar("snd_channels"), cvar("snd_spatialization_control"));
   audio_speakers_lbl.label = audio_speakers_mode_val(audio_speakers_lbl.len);
@@ -511,8 +511,8 @@ void() m_audio_i={
 
   audio_mute_idle_lbl = lbl_text(MENU_ORG + '162 226', '14 14',"", CLR_DEF_WHITE, VIEW_CTX, M_OPTIONS_AUDIO, 1, UI_FLAG_LBL_BOOL_ON);
   audio_mute_idle_lbl.len = cvar("snd_mutewhenidle");
-  audio_mute_idle_on = btn_img_callback(MENU_ORG + '184 225', '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_AUDIO, click_mute_idle_on, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   audio_mute_idle_off = btn_img_callback(MENU_ORG + '140 225', '12 12', UI_IMG_ARW_LFT, 0, M_OPTIONS_AUDIO, click_mute_idle_off, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
+  audio_mute_idle_on = btn_img_callback(MENU_ORG + '184 225', '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_AUDIO, click_mute_idle_on, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   
   if(audio_mute_idle_lbl.len){
     audio_mute_idle_on.drawme = FALSE;
@@ -522,8 +522,8 @@ void() m_audio_i={
   }
 
   audio_quality_lbl = lbl_text(MENU_ORG + '162 248', '14 14 0',"", CLR_DEF_WHITE, VIEW_CTX, M_OPTIONS_AUDIO, 1, 0);
-  audio_quality_up = btn_img_callback(MENU_ORG + '200 247', '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_AUDIO, click_quality_up, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   audio_quality_dn = btn_img_callback(MENU_ORG + '140 247', '12 12', UI_IMG_ARW_LFT, 0, M_OPTIONS_AUDIO, click_quality_dn, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
+  audio_quality_up = btn_img_callback(MENU_ORG + '200 247', '12 12', UI_IMG_ARW_RGT, 0, M_OPTIONS_AUDIO, click_quality_up, '1 1 1', '0 1 0', 1, UI_FLAG_NOLABEL);
   
   audio_quality_lbl.len = audio_speed_get(cvar("snd_speed"));
   

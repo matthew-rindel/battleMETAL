@@ -9,6 +9,7 @@ float MOUSE_DOWN;
 float DRAW_MOUSE;
 float M_STATE;
 entity MOUSE_TARGET;
+entity FOCUS_TARGET;
 float SUB_MENU; //can only really do 1 sub menu at a time, so
 
 float MOUSE_DOWN_COUNT;
