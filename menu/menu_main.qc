@@ -47,6 +47,7 @@ void() m_init={
     m_toggle(1);
   }
   MOUSE_TARGET = null_entity;
+  FOCUS_TARGET = null_entity;
   TEXTFIELD_TARGET = null_entity;
   KEYBIND_TARGET = null_entity;
   UI_INPUT_ACTIVE = FALSE;
@@ -151,6 +152,73 @@ void(float keynr, float ascii) m_keydown={
   if(keynr == K_MOUSE1){
     MOUSE_DOWN = TRUE;
     m_sys_doclick();
+  }
+
+  if (keynr == K_UPARROW || keynr == K_DOWNARROW)
+  {
+       local entity widget = findchainfloat(menuId, M_STATE);
+       local entity target = FOCUS_TARGET;
+       
+       if (FOCUS_TARGET == null_entity)
+       {
+
+           while(widget){
+               // get the very first entry
+               // because findchainfloat gives items in reverse order
+               if (widget.isclick)
+               {
+                 target = widget;
+               }
+               widget = widget.chain;
+           }
+           FOCUS_TARGET = target;
+           return;
+       }
+       widget = findchainfloat(menuId, M_STATE);
+       while(keynr == K_DOWNARROW && widget){
+           if (!widget.isclick)
+           {
+              widget = widget.chain;
+              continue;
+           }
+
+           if (widget == FOCUS_TARGET)
+           {
+             break;
+           }
+       
+           target = widget;
+           widget = widget.chain;
+       }
+
+       local float passed_focus = FALSE;
+       while(keynr == K_UPARROW && widget){
+           if (!widget.isclick)
+           {
+                goto next;
+           }
+
+           if (widget == FOCUS_TARGET)
+           {
+             passed_focus = TRUE;
+             goto next;
+           }
+
+           if (passed_focus)
+           {
+              target = widget;
+              break;
+           }
+
+           next:
+           widget = widget.chain;
+      }
+
+      FOCUS_TARGET = target;
+   }
+ 
+  if (keynr == K_ENTER && FOCUS_TARGET != null_entity) {
+    FOCUS_TARGET.isclick(FOCUS_TARGET);
   }
 };
 
